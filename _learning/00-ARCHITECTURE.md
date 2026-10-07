@@ -90,6 +90,7 @@ Next.js App Router matches `/api/deployments` to `app/api/deployments/route.js` 
 The handler uses **Zod** to validate the incoming JSON against `createDeploymentSchema`. If validation fails, it immediately returns a 400 error with details.
 
 ### 5. Authentication / Authorization
+- Before any role check, the handler loads the environment with `findUnique({ where: { id: environmentId, applicationId } })` (`app/api/deployments/route.js:48-62`). An environment that belongs to a different application returns 404, so a caller cannot pair app A with app B's environment. This guard was added after this guide was first written; `astraupskill/` walks through it.
 - `getActor(request)` looks up the current user from the `x-user-email` header (or defaults to the first user — this is a dev MVP, not production auth).
 - `getTeamRole()` checks what role that user has on the team that owns the app.
 - `canPerform(role, "deploy")` checks the RBAC permission table.

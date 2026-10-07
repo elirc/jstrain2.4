@@ -14,4 +14,6 @@ No native Next server, real Zod validation, authentication middleware, Prisma SQ
 
 ## Astra execution evidence
 
-The captured focused production-source suite executed 3 tests: all passed, zero failed and zero skipped. Read the [captured output](evidence/crud-b03-astra-runtime.log) and [exact command and limits](evidence/results.json). Earlier check records remain preserved in the workspace.
+The captured focused production-source suite executed 3 tests: all passed, zero failed and zero skipped. The [exact command and limits](evidence/results.json) are recorded, dated 2026-09-22. That JSON names a log file, `crud-b03-astra-runtime.log`, but the log was not committed to this repository, so `results.json` is the only stored evidence.
+
+*Re-run, 2026-10-06 (fresh clone, Node 22.16, no `npm install`):* the command above passed 3 of 3. The snapshot differs from the current route only in the `where` object at `app/api/deployments/route.js:49-52`, which matches the change this course describes. With the permission-denial test from [05-PRACTICE](05-PRACTICE.md) item 4 added in a scratch copy, the suite passed 4 of 4.
